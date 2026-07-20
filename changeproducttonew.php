@@ -113,15 +113,9 @@ class ChangeProductToNew extends Module
      */
     public function hookDisplayAdminProductsExtra($params)
     {
-        $controllerName = isset($this->context->controller->controller_name)
-            ? $this->context->controller->controller_name
-            : '';
-
-        if ($controllerName && $controllerName !== 'AdminProducts') {
-            return '';
-        }
-
-        $productId = isset($params['id_product'])
+        // $params['id_product'] is set by PS 1.7+ and PS 8/9 Symfony form layer.
+        // Tools::getValue fallback covers PS 1.6 classic form.
+        $productId = isset($params['id_product']) && (int) $params['id_product'] > 0
             ? (int) $params['id_product']
             : (int) Tools::getValue('id_product');
 
@@ -140,13 +134,12 @@ class ChangeProductToNew extends Module
             'AdminChangeProductToNew' . $idTab . (int) $this->context->employee->id
         );
 
-        $this->context->controller->addJS($this->_path . 'views/js/admin.js');
-
         $this->context->smarty->assign([
             'cptn_product_id' => $productId,
             'cptn_date_add' => $product->date_add,
             'cptn_ajax_url' => $this->context->link->getAdminLink('AdminChangeProductToNew'),
             'cptn_token' => $token,
+            'cptn_js_url' => $this->_path . 'views/js/admin.js',
         ]);
 
         return $this->display(__FILE__, 'views/templates/admin/product_panel.tpl');

@@ -52,3 +52,4 @@
         </div>
     </div>
 </div>
+<script src="{$cptn_js_url|escape:'htmlall':'UTF-8'}"></script>
