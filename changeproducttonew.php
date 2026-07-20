@@ -30,7 +30,7 @@ class ChangeProductToNew extends Module
         $this->name = 'changeproducttonew';
         $this->tab = 'administration';
         $this->version = '1.0.0';
-        $this->author = 'PrestaShop Module Developer';
+        $this->author = 'Crea2média';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = [
             'min' => '1.6.0.0',
